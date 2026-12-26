@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Russian</title>
+<style>
+body{font-family:Arial;background:#eef3ff;text-align:center;padding:20px;color:#18244a}
+.card{background:white;padding:25px;border-radius:20px;max-width:400px;margin:30px auto;box-shadow:0 4px 15px #ccd}
+button{background:#345de0;color:white;border:0;padding:14px 20px;border-radius:12px;margin:8px;font-size:17px;width:90%}
+img{width:160px;height:130px;object-fit:cover;border-radius:15px}
+</style>
+</head>
+<body>
+<h1>Learn Russian 🇷🇺</h1>
+<p>Learn Russian with pictures and quizzes!</p>
+<div class="card">
+<h2 id="question">What is this?</h2>
+<img id="picture" src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=400">
+<div id="answers"></div>
+<p id="result"></p>
+<p>Score: <span id="score">0</span></p>
+<button onclick="nextQuestion()">Next question</button>
+</div>
+<script>
+const questions=[
+{word:"Яблоко",meaning:"Apple",emoji:"🍎",answers:["Apple","Book","House"]},
+{word:"Кошка",meaning:"Cat",emoji:"🐱",answers:["Dog","Cat","Car"]},
+{word:"Дом",meaning:"House",emoji:"🏠",answers:["School","House","Water"]},
+{word:"Собака",meaning:"Dog",emoji:"🐶",answers:["Cat","Dog","Apple"]},
+{word:"Книга",meaning:"Book",emoji:"📚",answers:["Book","Car","Tree"]}
+];
+let index=0,score=0;
+function show(){
+let q=questions[index];
+document.getElementById("question").innerText="What does "+q.word+" mean?";
+document.getElementById("picture").src="https://placehold.co/300x200?text="+encodeURIComponent(q.emoji);
+document.getElementById("answers").innerHTML="";
+document.getElementById("result").innerText="";
+q.answers.forEach(a=>{
+let b=document.createElement("button");
+b.innerText=a;
+b.onclick=()=>{
+if(a===q.meaning){score++;document.getElementById("result").innerText="Correct!";document.getElementById("score").innerText=score;}
+else document.getElementById("result").innerText="Wrong! Correct answer: "+q.meaning;
+document.querySelectorAll("#answers button").forEach(x=>x.disabled=true);
+};
+document.getElementById("answers").appendChild(b);
+});
+}
+function nextQuestion(){index=(index+1)%questions.length;show();}
+show();
+</script>
+</body>
+</html>
